@@ -1,0 +1,357 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #050505;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+}
+
+/* Pantalla de inicio */
+.start-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(5, 5, 5, 0.95);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.start-btn {
+  background: linear-gradient(135deg, #a855f7, #6366f1);
+  border: none;
+  color: white;
+  padding: 16px 36px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.7);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.start-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 35px rgba(168, 85, 247, 0.9);
+}
+
+.start-subtitle {
+  color: #d8b4fe;
+  font-size: 0.95rem;
+}
+
+/* Mensaje guía para apagar velas */
+.blow-hint {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  background: rgba(168, 85, 247, 0.25);
+  border: 1px solid #a855f7;
+  padding: 10px 22px;
+  border-radius: 20px;
+  color: #ffffff;
+  font-size: 0.95rem;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+/* Botón flotante para reabrir la carta */
+.reopen-btn {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  background: linear-gradient(135deg, #a855f7, #6366f1);
+  border: none;
+  color: white;
+  padding: 12px 26px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: 25px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+  display: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.reopen-btn:hover {
+  transform: translateX(-50%) scale(1.05);
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.9);
+}
+
+/* Indicador de música */
+.music-badge {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10;
+  background: rgba(20, 20, 30, 0.85);
+  border: 1px solid #a855f7;
+  padding: 8px 16px;
+  border-radius: 20px;
+  color: #e9d5ff;
+  font-size: 0.85rem;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.equalizer {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 12px;
+}
+
+.equalizer span {
+  width: 3px;
+  height: 100%;
+  background: #a855f7;
+  animation: bounce 0.8s infinite alternate;
+}
+
+.equalizer span:nth-child(2) { animation-delay: 0.2s; }
+.equalizer span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0% { height: 3px; }
+  100% { height: 12px; }
+}
+
+/* Overlay general para el sobre */
+.card-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(5, 5, 5, 0.85);
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s;
+  backdrop-filter: blur(8px);
+}
+
+.card-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Estructura del sobre */
+.envelope-wrapper {
+  perspective: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 200px;
+  background: #2e1065;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(168, 85, 247, 0.4);
+  transition: transform 0.4s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+/* Solapa superior */
+.top-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  background: #a855f7;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.6s ease, z-index 0.6s;
+  z-index: 4;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+/* Bolsillo frontal */
+.pocket {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 130px;
+  background: #7e22ce;
+  clip-path: polygon(0 100%, 0 0, 50% 45%, 100% 0, 100% 100%);
+  z-index: 3;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+/* Sello */
+.envelope-seal {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.8rem;
+  z-index: 5;
+  transition: opacity 0.4s ease;
+  filter: drop-shadow(0 0 6px rgba(0,0,0,0.5));
+}
+
+/* Carta desplegable */
+.letter {
+  position: absolute;
+  bottom: 10px;
+  left: 5%;
+  width: 90%;
+  background: rgba(20, 15, 30, 0.98);
+  border: 1px solid #a855f7;
+  border-radius: 18px;
+  padding: 24px 20px;
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.6);
+  z-index: 2;
+  opacity: 0;
+  color: #f3e8ff;
+  text-align: center;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.letter-icon {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.letter p {
+  font-size: 0.98rem;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  color: #e9d5ff;
+}
+
+/* Botones dentro de la carta */
+.letter-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.card-nav-btn {
+  background: rgba(168, 85, 247, 0.2);
+  border: 1px solid #a855f7;
+  color: #e9d5ff;
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.card-nav-btn:hover {
+  background: #a855f7;
+  color: white;
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+  transform: scale(1.03);
+}
+
+.card-close-btn {
+  background: linear-gradient(135deg, #a855f7, #6366f1);
+  border: none;
+  color: white;
+  padding: 8px 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-close-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.8);
+}
+
+/* Estado abierto */
+.envelope-wrapper.open .top-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-wrapper.open .envelope-seal {
+  opacity: 0;
+}
+
+.envelope-wrapper.open .letter {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50px) scale(1.08);
+  z-index: 10;
+}
+
+.envelope-hint {
+  margin-top: 25px;
+  color: #d8b4fe;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  animation: pulseHint 1.5s infinite alternate;
+  transition: opacity 0.4s;
+}
+
+@keyframes pulseHint {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.05); opacity: 1; }
+}
+
+@media (max-width: 480px) {
+  .envelope {
+    width: 280px;
+    height: 180px;
+  }
+  .envelope-wrapper.open .letter {
+    transform: translateY(-40px) scale(1.02);
+    width: 95%;
+    left: 2.5%;
+  }
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Animation - BTS Dynamite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Overlay inicial -->
+  <div class="start-overlay" id="overlay">
+    <h2 style="color: #fff; text-align: center;">✨ ¡Feliz Cumpleaños Liz! ✨</h2>
+    <button class="start-btn" id="startBtn">▶ Presiona para iniciar la sorpresa 🎵</button>
+    <p class="start-subtitle">💜 BTS - Dynamite 💜</p>
+  </div>
+
+  <canvas id="c"></canvas>
+
+  <div class="blow-hint" id="blowHint">🕯️ ¡Toca las velas para soplarlas! 🎂</div>
+
+  <!-- Botón flotante para abrir la carta nuevamente -->
+  <button class="reopen-btn" id="reopenBtn">✉️ Leer cartas de nuevo</button>
+
+  <!-- Overlay de Carta con sobre animado -->
+  <div class="card-overlay" id="cardOverlay">
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <div class="envelope">
+        <div class="top-flap"></div>
+        <div class="envelope-seal">💜</div>
+        <div class="pocket"></div>
+        
+        <div class="letter" id="letter">
+          <!-- CARTA 1 -->
+          <div id="page1">
+            <div class="letter-icon">💌✨</div>
+            <p>Feliz cumpleaños Liz! En esta dimensión y en todas las realidades paralelas, eres una persona verdaderamente increíble.</p>
+            <p>Gracias por las sonrisas y los mejores momentos todos alcholicos espero que tu vida esté lleno de felicidad como la traes a nosotros 💜</p>
+            <div class="letter-buttons">
+              <button class="card-nav-btn" id="nextLetterBtn">Carta de Samy 💖 ➔</button>
+              <button class="card-close-btn closeCardBtn">Cerrar ✨</button>
+            </div>
+          </div>
+
+          <!-- CARTA 2 (Samy) -->
+          <div id="page2" style="display: none;">
+            <div class="letter-icon">💖✨</div>
+            <p>Nunca dejes de ser esa persona alegre y espontánea, te quiero mucho.</p>
+            <p style="font-weight: 800; color: #a855f7; font-size: 1.1rem; margin-top: 15px;">ATT: Samy</p>
+            <div class="letter-buttons">
+              <button class="card-nav-btn" id="prevLetterBtn">⬅ Volver</button>
+              <button class="card-close-btn closeCardBtn">Cerrar ✨</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="envelope-hint" id="envelopeHint">✉️ ¡Toca el sobre para abrirlo!</p>
+    </div>
+  </div>
+
+  <div class="music-badge">
+    <div class="equalizer">
+      <span></span><span></span><span></span>
+    </div>
+    <span>BTS - Dynamite</span>
+  </div>
+
+  <!-- Audio local -->
+  <audio id="btsAudio" loop preload="auto">
+    <source src="dynamite.mp3.mp4" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
